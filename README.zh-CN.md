@@ -1,6 +1,8 @@
 # 运筹学论文绘图模板
 
-五个可直接修改的运筹学论文插图模板，支持中英文标签切换。[English](README.md)
+五个可直接修改的运筹学论文插图模板，支持中英文标签切换。[English](README.md) · **[投票：下一个做什么](https://github.com/fsdyg-yxx/or-figure-templates/issues/1)**
+
+![五个模板：车辆路径图、收敛曲线、甘特图、灵敏度分析和 ALNS 流程图](gallery/overview_zh.png)
 
 | | 模板 | 内容 | 默认宽度 |
 |---|---|---|---|
@@ -15,12 +17,20 @@
 
 ## 快速开始
 
+macOS 或 Linux：在本文件夹中打开终端，依次运行
+
 ```
-pip install -r requirements.txt
+python3 -m venv .venv
+source .venv/bin/activate
+python -m pip install --upgrade pip
+python -m pip install -r requirements.txt
 python make_all.py
 ```
 
 图片保存在 `output/` 文件夹：PDF 用于 LaTeX，PNG（600 dpi）用于 Word。预期效果见 `gallery/`。
+
+已在 Linux 和 macOS（Python 3.9）上运行过，Windows 尚未测试。Windows 用户请先运行
+`python -m venv .venv` 和 `.venv\Scripts\activate`，遇到问题欢迎提 issue。
 
 ## 使用自己的数据
 
@@ -71,3 +81,7 @@ CSV 支持 UTF-8 和 GBK 编码。如果车辆超载、客户漏访或重复访�
 3. [算例] 的调度方案：[n] 个工件，[m] 台机器。斜线条块为换型准备，虚线为最大完工时间。
 4. 总成本的灵敏度分析。(a) 单个参数变化 ±20 %，其余参数保持基准值；(b) 车辆容量与需求同时变化，黑框为基准情形。
 5. ALNS 算法流程。蓝色步骤为自适应算子选择。*s*：当前解；*s*′：候选解；*s*\*：历史最优解；*w*：算子权重；*T*：温度；*c*：降温系数。
+
+## 许可证
+
+[MIT](LICENSE)，© 2026 Xing。可自由使用和修改，包括用于发表论文。转发模板本身时，请保留许可证文件。

@@ -1,7 +1,9 @@
 # OR paper figure templates
 
 Five editable figures for operations research papers, with English and Chinese labels.
-[中文说明](README.zh-CN.md)
+[中文说明](README.zh-CN.md) · **[Vote for what comes next](https://github.com/fsdyg-yxx/or-figure-templates/issues/1)**
+
+![The five figures: route map, convergence curves, Gantt chart, sensitivity analysis and ALNS flowchart](gallery/overview_en.png)
 
 | | Template | Shows | Default width |
 |---|---|---|---|
@@ -16,13 +18,21 @@ Five editable figures for operations research papers, with English and Chinese l
 
 ## Start
 
+macOS or Linux, in a terminal opened in this folder:
+
 ```
-pip install -r requirements.txt
+python3 -m venv .venv
+source .venv/bin/activate
+python -m pip install --upgrade pip
+python -m pip install -r requirements.txt
 python make_all.py
 ```
 
 The figures appear in `output/` as PDF (for LaTeX) and PNG (600 dpi, for Word).
 `gallery/` shows what to expect.
+
+Run on Linux and on macOS (Python 3.9). Not tested on Windows yet: there, start with
+`python -m venv .venv` and `.venv\Scripts\activate`, and open an issue if something breaks.
 
 ## Use your own data
 
@@ -79,3 +89,8 @@ your own algorithm.
 3. Schedule for [instance] with [n] jobs on [m] machines. Hatched bars are setups; the dashed line marks the makespan.
 4. Sensitivity of total cost. (a) One parameter changed by ±20 %, the others held at the base case. (b) Vehicle capacity and demand changed together; the outlined cell is the base case.
 5. ALNS procedure. Shaded steps form the adaptive operator selection. *s*: current solution; *s*′: candidate; *s*\*: best; *w*: operator weights; *T*: temperature; *c*: cooling rate.
+
+## License
+
+[MIT](LICENSE), © 2026 Xing. Free to use and change, including in published papers. If you share the
+templates themselves, keep the license file.
